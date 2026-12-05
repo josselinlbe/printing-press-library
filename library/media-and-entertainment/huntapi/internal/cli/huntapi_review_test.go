@@ -4,6 +4,7 @@ package cli
 
 import (
 	"encoding/json"
+	"github.com/mvanhorn/printing-press-library/library/media-and-entertainment/huntapi/internal/cliutil"
 	"os"
 	"path/filepath"
 	"strings"
@@ -149,5 +150,20 @@ func TestDataSourceIsHonored(t *testing.T) {
 	}
 	if _, _, err := runHunt(t, "", "spend", "--data-source", "live", "--no-live"); err == nil {
 		t.Fatal("--no-live with --data-source live must be a usage error")
+	}
+}
+
+// spend --data-source live keeps the auth and rate-limit exit codes.
+func TestSpendLiveKeepsErrorCodes(t *testing.T) {
+	for _, tc := range []struct{ code, exit int }{{401, 4}, {429, 7}} {
+		f := setupFake(t, 10)
+		f.usageCode = tc.code
+		// No client retries (setupFake clears this), so a 429 surfaces at
+		// once instead of waiting for the rate-limit budget until timeout.
+		t.Setenv(cliutil.DogfoodEnvVar, "1")
+		_, _, err := runHunt(t, "", "spend", "--data-source", "live", "--json")
+		if err == nil || ExitCode(err) != tc.exit {
+			t.Fatalf("HTTP %d: want exit %d, got %v (exit %d)", tc.code, tc.exit, err, ExitCode(err))
+		}
 	}
 }

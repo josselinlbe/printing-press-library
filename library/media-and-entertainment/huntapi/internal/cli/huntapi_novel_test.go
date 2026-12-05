@@ -35,6 +35,7 @@ type fakeHunt struct {
 	pollFail   bool             // job polls answer 400
 	metaCalls  int
 	usageCalls int
+	usageCode  int // when set, /v1/usage answers with this HTTP status
 }
 
 func newFakeHunt(t *testing.T, remaining int) *fakeHunt {
@@ -49,6 +50,12 @@ func newFakeHunt(t *testing.T, remaining int) *fakeHunt {
 		f.mu.Lock()
 		defer f.mu.Unlock()
 		f.usageCalls++
+		if f.usageCode != 0 {
+			w.Header().Set("Retry-After", "0")
+			w.WriteHeader(f.usageCode)
+			fmt.Fprint(w, `{"detail":"refused"}`)
+			return
+		}
 		fmt.Fprintf(w, `{"remaining":%d,"total_used":%d,"renewal_date":"2099-01-01"}`, f.remaining, f.used)
 	})
 	mux.HandleFunc("/files/", func(w http.ResponseWriter, r *http.Request) {

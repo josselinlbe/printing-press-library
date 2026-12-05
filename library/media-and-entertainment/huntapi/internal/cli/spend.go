@@ -130,6 +130,7 @@ raw current balance; use 'usage' instead.`,
 			var db *store.Store
 			var err2 error
 			liveProblem, noKey := "", false
+			var liveErr error
 			// --data-source local never calls the API; live never falls back
 			// to a recorded snapshot.
 			if flagNoLive && flags.dataSource == "live" {
@@ -149,6 +150,7 @@ raw current balance; use 'usage' instead.`,
 						out.Balance = spendBalance{Remaining: &rem, TotalUsed: &used, RenewalDate: u.RenewalDate, Source: "live", AsOf: nowUTC()}
 					} else {
 						liveProblem = apiErrorText(uErr)
+						liveErr = uErr
 					}
 				} else {
 					liveProblem = cErr.Error()
@@ -181,6 +183,10 @@ raw current balance; use 'usage' instead.`,
 			if liveProblem != "" && flags.dataSource == "live" {
 				if noKey {
 					return authErr(fmt.Errorf("--data-source live needs the live balance: %s", liveProblem))
+				}
+				if liveErr != nil {
+					// Keep the auth (4) and rate-limit (7) exits scripts rely on.
+					return classifyAPIErrorOnly(fmt.Errorf("--data-source live needs the live balance: %w", liveErr))
 				}
 				return apiErr(fmt.Errorf("--data-source live needs the live balance: %s", liveProblem))
 			}

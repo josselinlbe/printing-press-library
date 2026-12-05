@@ -11,15 +11,15 @@
   "live_happy_path_runs": [
     {
       "command": "download",
-      "source_fingerprint": "dfbdd6df501cf4598931891a035cffba7fec45ec079f4014a57ac98c8d0cf7ca",
-      "ran_at": "2026-12-05T09:20:30.846451Z"
+      "source_fingerprint": "965b29ca726bb846c8eb4fa3ad297eb08c72c1b3742bc5364ce3f1af75774e57",
+      "ran_at": "2026-12-05T09:58:29.031906Z"
     }
   ],
   "auth_context": {
     "type": "api_key",
     "api_key_available": true
   },
-  "source_fingerprint": "dfbdd6df501cf4598931891a035cffba7fec45ec079f4014a57ac98c8d0cf7ca",
+  "source_fingerprint": "965b29ca726bb846c8eb4fa3ad297eb08c72c1b3742bc5364ce3f1af75774e57",
   "source_files": {
     "cmd/huntapi-pp-cli/main.go": "dd8cd267869c4980bd8c6e5c7c8a1efcda3a6fdf01a19848dd3d841e2a95f892",
     "cmd/huntapi-pp-mcp/http_auth_test.go": "af47107fdddcb02e358d15a8f67d57288e16a03825307ad06f499cd948ebdec6",
@@ -44,8 +44,8 @@
     "internal/cli/history.go": "2b8fa7e6dc002fd5e503125b905648c178a97741706980b823ad0ebd1d696d76",
     "internal/cli/history_test.go": "e3e87569eb691058bf612157c5d8d853653ee3b1d11598f97d2fa627d0bb1d32",
     "internal/cli/huntapi_core.go": "797902f6c6d9ab37a2d5a9c70911455a0453cf87e4aa12759691a901efcea13a",
-    "internal/cli/huntapi_novel_test.go": "939511bb640d6e6bc6529cab090fac5f79c7173e01c402f8c1deb0d461701d53",
-    "internal/cli/huntapi_review_test.go": "75769a71fff35d1d576af91827cb8bcd01e1de93c226ae848fb10d78a1908968",
+    "internal/cli/huntapi_novel_test.go": "51c7e73d700293d513ef807087ac75f8c702e8b7b60c770516cc74ba6fda123d",
+    "internal/cli/huntapi_review_test.go": "df4c70ad22b45a7639da08e3f9da2380ce079c74acc0dfe66b9c53e56303b5a9",
     "internal/cli/huntapi_store.go": "67eea92192a45273d1517585e5f380e2b049b57d11c864b0011a015428c5552d",
     "internal/cli/huntapi_util.go": "a5230565881e1b7facabd4d492cd193a81028400081a8d4bc2c2388507dfaeaf",
     "internal/cli/import.go": "b54342a149bf6f78e6c21af9ed3f21cb95387da54ea87115da6b3a9f3984a4bd",
@@ -79,7 +79,7 @@
     "internal/cli/resource_paths.go": "79ead2df443c3f73bdeea11c4c250550c5fb890df82631838fef9b3ea52d8b49",
     "internal/cli/root.go": "2ab0f18d205fcd54e547c9e9d86f5c4a7d348009f9d8099411afd5c132a03136",
     "internal/cli/root_test.go": "2f82a2c8182d1fbabc9d8ed728e68b7fe896895509a0eb567a42c399e3c2e6a7",
-    "internal/cli/spend.go": "a708302d48d3942ed5b40a278f5524aa92bf2a9fdeb168a2d5f9332e4c0324ae",
+    "internal/cli/spend.go": "2bd9e803b07755a73bc56d2928c6f686fd3dc5919d77bf5459f9eed900d2449f",
     "internal/cli/spend_test.go": "7fbfd6af81d2c34fcd694e8e82647635886d1035581bdc50db2950a19d214438",
     "internal/cli/store_adopt_darwin.go": "f718b551a1b304ed7e3a1b8618918d8a17a2c8ee438ed3723df78ccdea221faf",
     "internal/cli/store_adopt_linux.go": "38b4e56e91aa85ce148421dfb565ed53651864b28bd974313b17ff0d2abb1400",
